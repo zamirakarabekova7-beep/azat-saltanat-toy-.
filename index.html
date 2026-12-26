@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Азат &amp; Салтанат — Үйлөнүү үлпөт тою</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #c9a45c;
+      --gold-light: #f0dfa8;
+      --sage-dark: #4f665c;
+      --cream: #faf6f0;
+      --text-dark: #3b3026;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid var(--gold);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      font-size: 22px;
+      color: var(--gold);
+    }
+    .music-btn.playing { animation: spin 4s linear infinite; }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    #door-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      display: flex;
+      overflow: hidden;
+      background: var(--cream);
+      transition: opacity 1s ease 1.2s, visibility 1s ease 1.2s;
+    }
+    #door-overlay.opened { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .door-panel {
+      width: 50%;
+      height: 100%;
+      background-image: url('1000159028.jpg');
+      background-size: 200% 100%;
+      background-repeat: no-repeat;
+      transition: transform 1.6s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    .door-left { background-position: left center; }
+    .door-right { background-position: right center; }
+    #door-overlay.opened .door-left { transform: translateX(-100%); }
+    #door-overlay.opened .door-right { transform: translateX(100%); }
+
+    .open-door-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 910;
+    }
+    #door-overlay.opened .open-door-center { opacity: 0; pointer-events: none; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af63, #a67c37);
+      color: #fff;
+      border: 2px solid #f7e7be;
+      padding: 16px 36px;
+      font-size: 16px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-radius: 50px;
+      cursor: pointer;
+    }
+
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    #box-section { background: linear-gradient(180deg, #f3ede4 0%, #e4ebe6 100%); }
+    .box-img {
+      max-width: 380px;
+      width: 100%;
+      border-radius: 24px;
+      border: 3px solid var(--gold);
+      cursor: pointer;
+    }
+
+    #invitation-section { background: linear-gradient(180deg, #e4ebe6 0%, #faf6f0 100%); }
+    .invitation-card {
+      max-width: 680px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid var(--gold);
+      border-radius: 24px;
+      padding: 40px 25px;
+    }
+    .script-title { font-family: 'Great Vibes', cursive; font-size: 52px; color: var(--gold); }
+    .serif-subtitle { font-family: 'Cormorant Garamond', serif; font-size: 22px; letter-spacing: 3px; color: var(--sage-dark); }
+
+    .slider-container {
+      width: 100%;
+      max-width: 420px;
+      height: 500px;
+      margin: 25px auto;
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 3px solid var(--gold);
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+    }
+    .slide.active { opacity: 1; }
+
+    .blessing-box {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-style: italic;
+      background: #faf6f0;
+      padding: 20px;
+      border-radius: 16px;
+      border-left: 4px solid var(--gold);
+      margin: 25px 0;
+    }
+
+    #restaurant-section {
+      background-image: linear-gradient(rgba(25, 20, 15, 0.55), rgba(25, 20, 15, 0.65)), url('1000159605.jpg');
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+    }
+    .info-glass {
+      max-width: 600px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(240, 223, 168, 0.5);
+      border-radius: 24px;
+      padding: 45px 30px;
+    }
+    .info-glass h2 { font-family: 'Great Vibes', cursive; font-size: 48px; color: var(--gold-light); }
+    .info-item { margin: 18px 0; font-family: 'Cormorant Garamond', serif; font-size: 24px; }
+  </style>
+</head>
+<body>
+
+  <audio id="bg-music" loop>
+    <source src="5715611551_1_tiktok_68d02d74a697e7_27318227.mp3" type="audio/mpeg">
+  </audio>
+  <button class="music-btn" id="music-toggle">♪</button>
+
+  <div id="door-overlay">
+    <div class="door-panel door-left"></div>
+    <div class="door-panel door-right"></div>
+    <div class="open-door-center">
+      <button class="btn-gold" onclick="openDoor()">Чакырууну ачуу</button>
+    </div>
+  </div>
+
+  <section id="box-section">
+    <img src="1000159039.jpg" alt="Жашыл кутуча" class="box-img" onclick="document.getElementById('invitation-section').scrollIntoView({behavior:'smooth'})" />
+    <p style="margin-top: 20px;">Кутучаны басып, чакырууну окуңуз ↓</p>
+  </section>
+
+  <section id="invitation-section">
+    <div class="invitation-card">
+      <p class="serif-subtitle">Үйлөнүү үлпөт тоюна чакыруу</p>
+      <h1 class="script-title">Азат &amp; Салтанат</h1>
+
+      <div class="slider-container">
+        <img src="1000161132.jpg" class="slide active" alt="Сүрөт 1" />
+        <img src="1000161133.jpg" class="slide" alt="Сүрөт 2" />
+        <img src="1000161134.jpg" class="slide" alt="Сүрөт 3" />
+      </div>
+
+      <div class="blessing-box">
+        «Уулум, кулунум, мына сен да эр жетип, үйлөнүп, Салтанат менен бирге турмуштун улуу жолуна аттанып турасыңар. Ак жолтой, ырыскылуу, ынтымактуу үй-бүлө болгула!»
+        <div style="margin-top: 10px; font-style: normal; font-weight: 600; color: var(--gold);">— Апасы Замира</div>
+      </div>
+
+      <button class="btn-gold" onclick="document.getElementById('restaurant-section').scrollIntoView({behavior:'smooth'})">Дарек жана убактысы ↓</button>
+    </div>
+  </section>
+
+  <section id="restaurant-section">
+    <div class="info-glass">
+      <h2>Улуу Тоо</h2>
+      <div class="info-item"><strong>Той ээси:</strong> Апасы Замира</div>
+      <div class="info-item"><strong>Дареги:</strong> Бишкек шаары, 3-кичирайон, 146</div>
+      <div class="info-item"><strong>Күнү жана сааты:</strong> Тойдун датасын жакында кабарлайбыз • Саат 17:00</div>
+    </div>
+  </section>
+
+  <script>
+    const music = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-toggle');
+
+    function openDoor() {
+      document.getElementById('door-overlay').classList.add('opened');
+      music.play().then(() => musicBtn.classList.add('playing')).catch(() => {});
+    }
+
+    musicBtn.addEventListener('click', () => {
+      if (music.paused) {
+        music.play().catch(() => {});
+        musicBtn.classList.add('playing');
+      } else {
+        music.pause();
+        musicBtn.classList.remove('playing');
+      }
+    });
+
+    const slides = document.querySelectorAll('.slide');
+    let current = 0;
+    setInterval(() => {
+      slides[current].classList.remove('active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('active');
+    }, 4000);
+  </script>
+</body>
+</html>
